@@ -19,3 +19,17 @@ This sentence has five interpretations, hence five different parse trees:
 4. man(in the house) man(with the telescope)
 5. man(in the house) house(with the telescope)
 ```
+To be able to parse sentence we need a simple grammar (see simple.grm):
+```
+S -> NP VP 
+S -> S PP
+NP -> i 
+NP -> the man
+NP -> the telescope 
+NP -> the house 
+NP -> NP PP 
+PP -> in NP 
+PP -> with NP
+VP -> saw NP
+```
+And we write the following short program to load the grammar and parse the sentence:
