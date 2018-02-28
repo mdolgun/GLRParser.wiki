@@ -44,7 +44,7 @@ try:
     parser.parse(sent)
     tree = parser.make_tree()
     
-    print(Parser.pformat_tree(tree))
+    print(tree.pformat_())
 except ParseError as pe:
     print(pe.args)
 except GrammarError as ge:
