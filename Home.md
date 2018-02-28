@@ -52,137 +52,79 @@ except GrammarError as ge:
 ```
 it produces the following parse tree:
 ```
-S[](
-    S[](
-        S[](
-            NP[](
-                i
-            )
-            VP[](
+S(
+    S(
+        S(
+            NP(i)
+            VP(
                 saw
-                NP[](
-                    the
-                    man
-                )
+                NP(the man)
             )
         )
-        PP[](
+        PP(
             in
-            NP[](
-                the
-                house
-            )
+            NP(the house)
         )
-    )
     |
-    S[](
-        NP[](
-            i
-        )
-        VP[](
+        NP(i)
+        VP(
             saw
-            NP[](
-                NP[](
-                    the
-                    man
-                )
-                PP[](
+            NP(
+                NP(the man)
+                PP(
                     in
-                    NP[](
-                        the
-                        house
-                    )
+                    NP(the house)
                 )
             )
         )
     )
-    PP[](
+    PP(
         with
-        NP[](
-            the
-            telescope
-        )
+        NP(the telescope)
     )
-)
 |
-S[](
-    S[](
-        NP[](
-            i
-        )
-        VP[](
+    S(
+        NP(i)
+        VP(
             saw
-            NP[](
-                the
-                man
-            )
+            NP(the man)
         )
     )
-    PP[](
+    PP(
         in
-        NP[](
-            NP[](
-                the
-                house
-            )
-            PP[](
+        NP(
+            NP(the house)
+            PP(
                 with
-                NP[](
-                    the
-                    telescope
-                )
+                NP(the telescope)
             )
         )
     )
-)
 |
-S[](
-    NP[](
-        i
-    )
-    VP[](
+    NP(i)
+    VP(
         saw
-        NP[](
-            NP[](
-                NP[](
-                    the
-                    man
-                )
-                PP[](
+        NP(
+            NP(
+                NP(the man)
+                PP(
                     in
-                    NP[](
-                        the
-                        house
-                    )
+                    NP(the house)
                 )
             )
-            PP[](
+            PP(
                 with
-                NP[](
-                    the
-                    telescope
-                )
+                NP(the telescope)
             )
-        )
         |
-        NP[](
-            NP[](
-                the
-                man
-            )
-            PP[](
+            NP(the man)
+            PP(
                 in
-                NP[](
-                    NP[](
-                        the
-                        house
-                    )
-                    PP[](
+                NP(
+                    NP(the house)
+                    PP(
                         with
-                        NP[](
-                            the
-                            telescope
-                        )
+                        NP(the telescope)
                     )
                 )
             )
