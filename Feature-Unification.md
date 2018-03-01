@@ -2,10 +2,11 @@ For Natural Language Parsing and Translation features greatly simplifies the gra
 
 Suppose that we want to check agreement between some words in English:
 1. Subject-Verb  Agreement: 
+```
 Subject(i)       Verb(am watching) ok
 Subject(they)    Verb(is watching) nok
 Subject(the men) Verb(is watching) nok
-
+```
 2. Determiner-Noun agreement
 ```
 Det(these) Noun(men) ok
