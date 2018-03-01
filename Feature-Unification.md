@@ -1,19 +1,60 @@
+For Natural Language Parsing and Translation features greatly simplifies the grammar. 
+
+For example some English words can have 3 independent features: Case(Nominative,Accusative),Person(1st,2nd,3rd),Number(Singular,Plural)
+in other words:
+`case=nom|acc, pers=1|2|3, numb=sing|plur`
+Pronouns have always three features: 
+```
+i    [case=nom,numb=sing,pers=1]
+them [case=acc,numb=plur,pers=2]
+```
+but some pronouns are case-neutral, i.e. they have the same for all the cases, then we simply omit this feature:
+```
+it   [numb=plur,pers=3]
+you  [numb=plur,pers=2]
+```
+
+Nouns  has no case, has always 3rd person but can be singular or plural
+```
+man  [numb=sing,pers=3]
+men  [numb=plur,pers=3]
+```
+Determines can also have number
+```
+a     [numb=sing]
+two   [numb=plur]
+this  [numb=sing]
+these [numb=plur]
+```
+Some determiners can be number-neutral:
+```
+the   []
+```
+Verbs or Verb Phrases can also have number:
+```
+am  watching [numb=sing,pers=1]
+is  watching [numb=sing,pers=3]
+are watching [numb=plur]
+watch        [numb=sing,pers=1]
+watch        [numb=plur]
+watches      [numb=sing]
+watched      []
+```
+
+The following grammar demonstrates feature unification (see feature.grm): 
 ```
 S -> NP(case=nom,numb,pers) VP NP(case=acc)
 NP -> i     [case=nom,numb=sing,pers=1]
 NP -> he    [case=nom,numb=sing,pers=3]
 NP -> she   [case=nom,numb=sing,pers=3]
-NP -> it    [case=nom,numb=sing,pers=3]
+NP -> it    [numb=sing,pers=3]
 NP -> we    [case=nom,numb=plur,pers=1]
-NP -> you   [case=nom,numb=plur,pers=2]
+NP -> you   [numb=plur,pers=2]
 NP -> they  [case=nom,numb=plur,pers=3]
-
 NP -> me    [case=acc,numb=sing,pers=1]
 NP -> him   [case=acc,numb=sing,pers=3]
 NP -> her   [case=acc,numb=sing,pers=3]
-NP -> it    [case=acc,numb=sing,pers=3]
 NP -> us    [case=acc,numb=plur,pers=1]
-NP -> you   [case=acc,numb=plur,pers=2]
 NP -> them  [case=acc,numb=plur,pers=3]
 
 NP -> Det Noun  [pers=3]
