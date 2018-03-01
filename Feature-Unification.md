@@ -1,14 +1,36 @@
 For Natural Language Parsing and Translation features greatly simplifies the grammar. 
 
+Suppose that we want to check agreement between some words in English:
+1. Subject-Verb  Agreement: 
+Subject(i)       Verb(am watching) ok
+Subject(they)    Verb(is watching) nok
+Subject(the men) Verb(is watching) nok
+
+2. Determiner-Noun agreement
+```
+Det(these) Noun(men) ok
+Det(two)   Noun(man) nok
+```
+3. Subject&OBject case agreement
+```
+i am watching them       ok
+me am watching them      nok
+the men are watching her ok
+the man are watching her nok
+```
+
+
 For example some English words can have 3 independent features: Case(Nominative,Accusative),Person(1st,2nd,3rd),Number(Singular,Plural)
 in other words:
-`case=nom|acc, pers=1|2|3, numb=sing|plur`
-Pronouns have always three features: 
+```
+case=nom|acc, pers=1|2|3, numb=sing|plur
+```
+Some pronouns can have all three features: 
 ```
 i    [case=nom,numb=sing,pers=1]
 them [case=acc,numb=plur,pers=2]
 ```
-but some pronouns are case-neutral, i.e. they have the same for all the cases, then we simply omit this feature:
+but some pronouns are case-neutral, i.e. they have the same form for both cases, then we simply omit this feature:
 ```
 it   [numb=plur,pers=3]
 you  [numb=plur,pers=2]
@@ -19,7 +41,7 @@ Nouns  has no case, has always 3rd person but can be singular or plural
 man  [numb=sing,pers=3]
 men  [numb=plur,pers=3]
 ```
-Determines can also have number
+Determiners can also have number
 ```
 a     [numb=sing]
 two   [numb=plur]
