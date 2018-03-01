@@ -1,48 +1,47 @@
 For Natural Language Parsing and Translation features greatly simplifies the grammar. 
 
-Suppose that we want to check agreement between some words in English:
+Suppose that we want to check some rules in English:
 1. Subject-Verb  Agreement: 
 ```
 Subject(i)       Verb(am watching) ok
 Subject(they)    Verb(is watching) nok
 Subject(the men) Verb(is watching) nok
 ```
-2. Determiner-Noun agreement
+2. Determiner-Noun Agreement
 ```
 Det(these) Noun(men) ok
 Det(two)   Noun(man) nok
 ```
-3. Subject&OBject case agreement
+In addition to agreement rules, we can have enforcement for some words 
+3. Case Enforcement: Subject should have nominative case, Object should have accusative case:
 ```
 i am watching them       ok
 me am watching them      nok
 the men are watching her ok
-the man are watching her nok
+the man are watching he  nok
 ```
-
-
-For example some English words can have 3 independent features: Case(Nominative,Accusative),Person(1st,2nd,3rd),Number(Singular,Plural)
-in other words:
+In order to realize the above agreement & enforcement rules, we define a 3-dimensional feature vector: Case(Nominative,Accusative),Person(1st,2nd,3rd),Number(Singular,Plural)
+which can be realizes in the grammar as:
 ```
-case=nom|acc, pers=1|2|3, numb=sing|plur
+[case=nom|acc, pers=1|2|3, numb=sing|plur]
 ```
 Some pronouns can have all three features: 
 ```
 i    [case=nom,numb=sing,pers=1]
 them [case=acc,numb=plur,pers=2]
 ```
-but some pronouns are case-neutral, i.e. they have the same form for both cases, then we simply omit this feature:
+but some pronouns are case-neutral, i.e. they have the same form for both cases, then we simply omit the feature:
 ```
 it   [numb=plur,pers=3]
 you  [numb=plur,pers=2]
 ```
 
-Nouns  has no case, has always 3rd person but can be singular or plural
+Nouns  has no case, has always 3rd person, but can be singular or plural:
 ```
 man  [numb=sing,pers=3]
 men  [numb=plur,pers=3]
 ```
-Determiners can also have number
+Determiners can also have number:
 ```
 a     [numb=sing]
 two   [numb=plur]
@@ -58,8 +57,7 @@ Verbs or Verb Phrases can also have number:
 am  watching [numb=sing,pers=1]
 is  watching [numb=sing,pers=3]
 are watching [numb=plur]
-watch        [numb=sing,pers=1]
-watch        [numb=plur]
+watch        [numb=sing,pers=1] or [numb=plur]
 watches      [numb=sing]
 watched      []
 ```
