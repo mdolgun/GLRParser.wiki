@@ -124,10 +124,64 @@ for sent in sents:
         tree2 = parser.unify_tree(tree)
         print(tree2.pformat_ext())
     except UnifyError as ue:
-        print(ue)
+        print(ue,"\n")
     except ParseError as pe:
-        print(pe)
+        print(pe,"\n")
 ```
 It gives the following output:
 ```
+i am watching them :
+S(
+#1[numb=sing,pers=1]
+    NP(
+    #2[case=nom,numb=sing,pers=1]
+        i
+    )
+    VP(
+    #23[numb=sing,pers=1]
+        am
+        Ving(
+        #34[]
+            watching
+        )
+    )
+    NP(
+    #13[case=acc,numb=plur,pers=3]
+        them
+    )
+)
+
+me am watching them :
+Unify error feat=case src=acc param=nom super=S#1 sub=NP#9
+
+the men are watching her :
+S(
+#1[numb=plur,pers=3]
+    NP(
+    #14[numb=plur,pers=3]
+        Det(
+        #19[]
+            the
+        )
+        Noun(
+        #22[numb=plur]
+            men
+        )
+    )
+    VP(
+    #25[numb=plur]
+        are
+        Ving(
+        #34[]
+            watching
+        )
+    )
+    NP(
+    #11[case=acc,numb=sing,pers=3]
+        her
+    )
+)
+
+the man are watching her :
+Unify error feat=numb src=plur param=sing super=S#1 sub=VP#25
 ```
