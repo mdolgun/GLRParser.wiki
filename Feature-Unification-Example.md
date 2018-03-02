@@ -114,7 +114,8 @@ from GLRParser import Parser, ParseError, UnifyError, GrammarError
 parser = Parser()
 parser.load_grammar("feature.grm")
 parser.compile()
-sents = ["i am watching them", "me am watching them", "the men are watching her", "the man are watching her"]
+sents = ["i am watching them", "me am watching them", 
+    "the men are watching her", "the man are watching her"]
 for sent in sents:
     print(sent)
     try:
