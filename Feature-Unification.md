@@ -81,11 +81,13 @@ S(
 )
 ```
 Sometimes we want only symbols with specific features, which is feature enforcement:
+```
 S -> X(type=a,cnt) X(type=b,cnt)
 X -> a  [cnt=1,type=a]
 X -> aa [cnt=2,type=a]
 X -> b  [cnt=1,type=b]
 X -> bb [cnt=2,type=b]
+```
 again recognizes the following inputs:
 ```
 a b
@@ -106,11 +108,16 @@ S(
 )
 ```
 In summary, there are following kinds of bottom-up feature propagation:
-1.Unrestricted Propagation: `S -> A B`
-2.No Propagation: `S -> A() B`
-3.Selective Propagation:  `S ->A(cnt,type) B`
-4.Enforcement:  `S -> A(cnt=1,type=a) B`
-5.Combined: `S -> A(cnt,type=a) B`
+
+1. Unrestricted Propagation: `S -> A B`
+
+1. No Propagation: `S -> A() B`
+
+1. Selective Propagation:  `S ->A(cnt,type) B`
+
+1. Enforcement:  `S -> A(cnt=1,type=a) B`
+
+1. Combined: `S -> A(cnt,type=a) B`
 
 
 
