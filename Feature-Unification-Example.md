@@ -12,7 +12,6 @@ Subject(the men) Verb(is watching) nok
 Det(these) Noun(men) ok
 Det(two)   Noun(man) nok
 ```
-In addition to agreement rules, we can have feature enforcement for some grammatical symbols.
 3. Case Enforcement: Subject should have nominative case, Object should have accusative case:
 ```
 i am watching them       ok
