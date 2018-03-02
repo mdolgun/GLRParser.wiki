@@ -1,6 +1,6 @@
-For Natural Language Parsing and Translation features greatly simplifies the grammar. 
+For Natural Language Parsing and Translation, features greatly simplifies the grammar. 
 
-Suppose that we want to check some rules in English:
+Suppose that we want to check some grammatical rules of English:
 1. Subject-Verb  Agreement: 
 ```
 Subject(i)       Verb(am watching) ok
@@ -12,7 +12,7 @@ Subject(the men) Verb(is watching) nok
 Det(these) Noun(men) ok
 Det(two)   Noun(man) nok
 ```
-In addition to agreement rules, we can have enforcement for some words 
+In addition to agreement rules, we can have feature enforcement for some grammatical symbols.
 3. Case Enforcement: Subject should have nominative case, Object should have accusative case:
 ```
 i am watching them       ok
@@ -20,8 +20,8 @@ me am watching them      nok
 the men are watching her ok
 the man are watching he  nok
 ```
-In order to realize the above agreement & enforcement rules, we define a 3-dimensional feature vector: Case(Nominative,Accusative),Person(1st,2nd,3rd),Number(Singular,Plural)
-which can be realizes in the grammar as:
+In order to realize the above agreement & enforcement rules, we define a 3-dimensional feature vector(or list): Case(Nominative,Accusative),Person(1st,2nd,3rd),Number(Singular,Plural)
+which can be represented in the grammar as:
 ```
 [case=nom|acc, pers=1|2|3, numb=sing|plur]
 ```
@@ -58,7 +58,7 @@ am  watching [numb=sing,pers=1]
 is  watching [numb=sing,pers=3]
 are watching [numb=plur]
 watch        [numb=sing,pers=1] or [numb=plur]
-watches      [numb=sing]
+watches      [numb=sing,pers=3]
 watched      []
 ```
 
@@ -107,4 +107,27 @@ Vs   -> watches
 Ving -> watching
 Ved  -> watched
 ```
+you can run the following code to see parse tree of some sentences:
+parser = Parser()
+```python
+from GLRParser import Parser, ParseError, UnifyError, GrammarError
 
+parser = Parser()
+parser.load_grammar("feature.grm")
+parser.compile()
+sents = ["i am watching them", "me am watching them", "the men are watching her", "the man are watching her"]
+for sent in sents:
+    print(sent)
+    try:
+        parser.parse(sent)
+        tree = parser.make_tree()
+        tree2 = parser.unify_tree(tree)
+        print(tree2.pformat_ext())
+    except UnifyError as ue:
+        print(ue)
+    except ParseError as pe:
+        print(pe)
+```
+It gives the following output:
+```
+```
