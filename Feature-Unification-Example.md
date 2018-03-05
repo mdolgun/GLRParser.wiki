@@ -17,7 +17,7 @@ Det(two)   Noun(man) nok
 i am watching them       ok
 me am watching them      nok
 the men are watching her ok
-the man are watching he  nok
+the men are watching he  nok
 ```
 In order to realize the above agreement & enforcement rules, we define a 3-dimensional feature vector(or list): Case(Nominative,Accusative),Person(1st,2nd,3rd),Number(Singular,Plural)
 which can be represented in the grammar as:
@@ -107,7 +107,6 @@ Ving -> watching
 Ved  -> watched
 ```
 you can run the following code to see parse tree of some sentences:
-parser = Parser()
 ```python
 from GLRParser import Parser, ParseError, UnifyError, GrammarError
 
