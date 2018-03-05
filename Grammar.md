@@ -6,11 +6,8 @@ Feat ::= "[" [ Name "=" Value ( "," Name "=" Value )* ] "]"
 FParam ::= "(" [ Name [ "=" Value ] ( "," Name [ "=" Value ] )* ")"
 ```
 where lexical symbols are:
-```
-Terminal : Words starting with lowercase or "-" or any characters between double quotes
-NonTerminal : Words starting with uppercase, may contain alphanumerics and "_",  may end with single quotes
-Suffix : Words containing alphanumerics
-Name : Words containing alphanumerics
-Value : Words containing alphanumerics
-Cost : Integer
-```
+
+* **Terminal** : Words starting with lowercase or "-", containing alphabetics and "-" and "'" or Any characters between double quotes
+* **NonTerminal** : Words starting with uppercase, containing alphanumerics and "_", optionally ending with single quotes
+* **Suffix, Name, Value** : Words containing alphanumerics
+* **Cost** : Integer
