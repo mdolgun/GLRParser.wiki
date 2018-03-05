@@ -19,7 +19,9 @@ This sentence has five interpretations, hence five different parse trees:
 4. man(in the house) man(with the telescope)
 5. man(in the house) house(with the telescope)
 ```
-To be able to parse sentence we need a simple grammar (see simple.grm):
+Instead of generating 5 distinct parse trees, GLRParser generates a parse forest: a single tree with some alternative sub-trees, similar to and/or trees. This representation isolates local ambiguities, prevents exponential growth of number of alternative parse trees.
+
+To be able to parse above sentence we need a simple grammar (see simple.grm):
 ```
 S -> NP VP 
 S -> S PP
@@ -50,7 +52,7 @@ except ParseError as pe:
 except GrammarError as ge:
     print(ge.args)
 ```
-it produces the following parse tree:
+it produces the following parse forest:
 ```
 S(
     S(
