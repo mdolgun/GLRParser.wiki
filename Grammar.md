@@ -8,7 +8,7 @@ FParam ::= "(" [ Name [ "=" Value ] ( "," Name [ "=" Value ] )* ")"
 where lexical symbols are:
 
 * **Terminal** : Words starting with lowercase or -, containing alphabetics and - and ' or any characters between double quotes
-* **NonTerminal** : Words starting with uppercase, containing alphanumerics and _, optionally ending with '
+* **NonTerminal** : Words starting with uppercase, containing alphanumerics and _ optionally ending with '
 * **Suffix, Name, Value** : Words containing alphanumerics
 * **Cost** : Integer
 
