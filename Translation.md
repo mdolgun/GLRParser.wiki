@@ -10,7 +10,7 @@ NP -> the telescope : teleskop
 NP -> the house : ev
 NP -> NP-1 in NP-2 : NP-2 -deki NP-1
 NP -> NP-1 with NP-2 : NP-2 -lu NP-1
-VP -> saw NP : NP -ı gördüm
+VP -> saw NP : NP -Ä± gÃ¶rdÃ¼m
 ```
 Given the above grammar and input string:
 ```
@@ -43,11 +43,11 @@ except ParseError as pe:
 ```
 We will get 5 alternative translations:
 ```
-teleskopla evde adamı gördüm
-teleskopla evdeki adamı gördüm
-teleskoplu evde adamı gördüm
-teleskoplu evdeki adamı gördüm
-teleskoplu evdeki adamı gördüm
+teleskopla evde adamÄ± gÃ¶rdÃ¼m
+teleskopla evdeki adamÄ± gÃ¶rdÃ¼m
+teleskoplu evde adamÄ± gÃ¶rdÃ¼m
+teleskoplu evdeki adamÄ± gÃ¶rdÃ¼m
+teleskoplu evdeki adamÄ± gÃ¶rdÃ¼m
 ```
 corresponding parse forrest is:
 ```
@@ -61,8 +61,8 @@ S(
             NP()
             VP(
                 NP(adam)
-                -ı
-                gördüm
+                -Ä±
+                gÃ¶rdÃ¼m
             )
         )
     |
@@ -73,8 +73,8 @@ S(
                 -deki
                 NP(adam)
             )
-            -ı
-            gördüm
+            -Ä±
+            gÃ¶rdÃ¼m
         )
     )
 |
@@ -88,8 +88,8 @@ S(
         NP()
         VP(
             NP(adam)
-            -ı
-            gördüm
+            -Ä±
+            gÃ¶rdÃ¼m
         )
     )
 |
@@ -112,8 +112,8 @@ S(
             -deki
             NP(adam)
         )
-        -ı
-        gördüm
+        -Ä±
+        gÃ¶rdÃ¼m
     )
 )
 ```
