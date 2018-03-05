@@ -13,3 +13,13 @@ For detailed information, you can refer to following pages:
 * [Grammar Definition](https://github.com/mdolgun/GLRParser/wiki/Grammar)
 * Morphological PostProcessing
 
+ToDo:
+* A dictionary structure, where we store not-only tanslations but also:
+  * Features
+  * Grammatical Parameters (e.g. verbal phrases and particles)
+* An interactive GUI, where we can
+  * Select alternative translations
+  * Modify Grammar/Dictionary
+* A comprehensive Grammar for English<->Turkish trannslations
+
+
