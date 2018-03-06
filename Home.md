@@ -11,7 +11,7 @@ For detailed information, you can refer to following pages:
 * [Feature Unification Example](https://github.com/mdolgun/GLRParser/wiki/Feature-Unification-Example)
 * [Translation](https://github.com/mdolgun/GLRParser/wiki/Translation)
 * [Grammar Definition](https://github.com/mdolgun/GLRParser/wiki/Grammar)
-* Morphological PostProcessing
+* [Morphological PostProcessing](https://github.com/mdolgun/GLRParser/wiki/Morphological-PostProcessing)
 
 ToDo:
 * A dictionary structure, where we store not-only tanslations but also:
