@@ -17,32 +17,59 @@ As you can guess, the grammar is completely symmetric, and same grammar can stil
 * Turkish is an agglutinative language. Base word gets lots of suffixes and sounds change based on preceding or succeeding sounds. So parsing a word with  many suffixes is not easy task. 
 
 To show that translation is symmetric, i.e. RevTrans(FwdTrans(sent))==sent, we can use the following simple program (see example/demo_reverse.py):
+
+```python
+import sys
+sys.path.append("..")
+from GLRParser import *
+
+grm_dir = "../GLRParser/grm/"
+
+parser = Parser(None,None)
+parser.load_grammar(grm_dir+"simple_trans.grm")
+parser.compile()
+
+rparser = Parser(None,None)
+rparser.load_grammar(grm_dir+"simple_trans.grm",True)
+rparser.compile()
+
+sents = ["i saw the man in the house with the telescope", "the man with the telescope saw the man in the house"]
+
+for sent in sents:
+    parser.parse(sent)
+    tree = parser.make_tree()
+    ttree = parser.trans_tree(tree)
+    trans = list(ttree.enum())
+    print(sent)
+    for rsent in trans:
+        print("*",rsent)
+        rparser.parse(rsent)
+        rtree = rparser.make_tree()
+        trtree = rparser.trans_tree(rtree)
+        rtrans = list(trtree.enum())
+        for rrsent in rtrans:
+            print("* *",rrsent)
+
+
+```
+The above program gives the following output:
 ```
 i saw the man in the house with the telescope
-```
-using following code to parse and translate (see example/demo_trans.py:
-```python
-    parser = Parser() # initialize parser object
-
-    parser.load_grammar("..\GLRParser\grm\simple_trans.grm") # load grammar from a file
-    sent = "i saw the man in the house with the telescope" # sentence to parse
-
-    parser.compile() # constructs parsing tables
-    parser.parse(sent) # parse the sentence
-
-    tree = parser.make_tree() # generates parse forest
-    ttree = parser.trans_tree(tree) # translate the parse forest
-
-    print(ttree.pformat(False)) # pretty-print the translated parse forest
-
-    for trans in ttree.enum(): # enumerate and print all alternative translations in the parse forest
-	    print(trans.replace(" -","")) # concat suffixes
-```
-We will get 5 alternative translations:
-```
-teleskopla evde adamı gördüm
-teleskopla evdeki adamı gördüm
-teleskoplu evde adamı gördüm
-teleskoplu evdeki adamı gördüm
-teleskoplu evdeki adamı gördüm
+* teleskop -la ev -de adam -ı gördü -m
+* * i saw the man in the house with the telescope
+* teleskop -la ev -deki adam -ı gördü -m
+* * i saw the man in the house with the telescope
+* teleskop -lu ev -de adam -ı gördü -m
+* * i saw the man in the house with the telescope
+* teleskop -lu ev -deki adam -ı gördü -m
+* * i saw the man in the house with the telescope
+* * i saw the man in the house with the telescope
+* teleskop -lu ev -deki adam -ı gördü -m
+* * i saw the man in the house with the telescope
+* * i saw the man in the house with the telescope
+the man with the telescope saw the man in the house
+* teleskop -lu adam ev -de adam -ı gördü
+* * the man with the telescope saw the man in the house
+* teleskop -lu adam ev -deki adam -ı gördü
+* * the man with the telescope saw the man in the house
 ```
