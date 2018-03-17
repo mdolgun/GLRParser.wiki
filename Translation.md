@@ -1,5 +1,5 @@
 Translation
-Consider the previous simple grammar, modified for translation:
+Consider the previous simple grammar, modified for translation (see GLRParser/grm/simple_trans.grm):
 ```
 S -> i VP : VP -m
 S -> NP VP : NP VP
@@ -16,14 +16,11 @@ Given the above grammar and input string:
 ```
 i saw the man in the house with the telescope
 ```
-using following code to parse and translate :
+using following code to parse and translate (see example/demo_trans.py:
 ```python
-from GLRParser import Parser, ParseError, GrammarError, Tree
-
-try:
     parser = Parser() # initialize parser object
 
-    parser.load_grammar("GLRParser\grm\simple_trans.grm") # load grammar from a file
+    parser.load_grammar("..\GLRParser\grm\simple_trans.grm") # load grammar from a file
     sent = "i saw the man in the house with the telescope" # sentence to parse
 
     parser.compile() # constructs parsing tables
@@ -32,14 +29,10 @@ try:
     tree = parser.make_tree() # generates parse forest
     ttree = parser.trans_tree(tree) # translate the parse forest
 
-    print(ttree.pformat(Tree.right_tree)) # pretty-print the translated parse forest
+    print(ttree.pformat(False)) # pretty-print the translated parse forest
 
     for trans in ttree.enum(): # enumerate and print all alternative translations in the parse forest
 	    print(trans.replace(" -","")) # concat suffixes
-except GrammarError as ge:
-    print(ge)
-except ParseError as pe:
-    print(pe)
 ```
 We will get 5 alternative translations:
 ```
@@ -52,49 +45,39 @@ teleskoplu evdeki adamı gördüm
 corresponding parse forrest is:
 ```
 S(
-    NP(teleskop)
-    -la
-    S(
-        NP(ev)
-        -de
-        S(
-            NP()
+    VP(
+        NP(teleskop)
+        -la
+        VP(
+            NP(ev)
+            -de
             VP(
                 NP(adam)
                 -ı
-                gördüm
+                gördü
             )
-        )
-    |
-        NP()
-        VP(
+        |
             NP(
                 NP(ev)
                 -deki
                 NP(adam)
             )
             -ı
-            gördüm
+            gördü
         )
-    )
-|
-    NP(
-        NP(teleskop)
-        -lu
-        NP(ev)
-    )
-    -de
-    S(
-        NP()
+    |
+        NP(
+            NP(teleskop)
+            -lu
+            NP(ev)
+        )
+        -de
         VP(
             NP(adam)
             -ı
-            gördüm
+            gördü
         )
-    )
-|
-    NP()
-    VP(
+    |
         NP(
             NP(teleskop)
             -lu
@@ -113,8 +96,9 @@ S(
             NP(adam)
         )
         -ı
-        gördüm
+        gördü
     )
+    -m
 )
 ```
 
