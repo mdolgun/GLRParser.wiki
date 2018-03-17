@@ -1,4 +1,3 @@
-Reverse Translation
 Consider the previous grammar used for translation (see GLRParser/grm/simple_trans.grm):
 ```
 S -> i VP : VP -m
@@ -16,7 +15,7 @@ As you can guess, the grammar is completely symmetric, and same grammar can stil
 * In order to reverse translate you should switch left and right sides of the grammar. This can be done manually, but there is an easy way: `Parser.load_grammar` function has a parameter reverse, which has a default value of False. However, we can use the same grammar file by setting reverse to True.
 * Turkish is an agglutinative language. Base word gets lots of suffixes and sounds change based on preceding or succeeding sounds. So parsing a word with  many suffixes is not easy task. 
 
-To show that translation is symmetric, i.e. RevTrans(FwdTrans(sent))==sent, we can use the following simple program (see example/demo_reverse.py):
+To show that translation is symmetric, i.e. ReverseTranslate(Translate(sent))==sent, we can use the following simple program (see example/demo_reverse.py):
 
 ```python
 import sys
