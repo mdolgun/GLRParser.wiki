@@ -33,7 +33,7 @@ And we write the following short program to load the grammar and parse the sente
 from GLRParser import Parser, ParseError, GrammarError
 parser = Parser()
 try:
-    parser.load_grammar("GLRParser/grm/simple.grm")
+    parser.parse_grammar("GLRParser/grm/simple.grm")
     sent = "i saw the man in the house with the telescope"
 
     parser.compile()
