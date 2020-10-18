@@ -20,7 +20,7 @@ using following code to parse and translate (see example/demo_trans.py:
 ```python
     parser = Parser() # initialize parser object
 
-    parser.load_grammar("..\GLRParser\grm\simple_trans.grm") # load grammar from a file
+    parser.parse_grammar("..\GLRParser\grm\simple_trans.grm") # load grammar from a file
     sent = "i saw the man in the house with the telescope" # sentence to parse
 
     parser.compile() # constructs parsing tables
