@@ -25,11 +25,11 @@ from GLRParser import *
 grm_dir = "../GLRParser/grm/"
 
 parser = Parser(None,None)
-parser.load_grammar(grm_dir+"simple_trans.grm")
+parser.parse_grammar(grm_dir+"simple_trans.grm")
 parser.compile()
 
 rparser = Parser(None,None)
-rparser.load_grammar(grm_dir+"simple_trans.grm",True)
+rparser.parse_grammar(grm_dir+"simple_trans.grm",True)
 rparser.compile()
 
 sents = ["i saw the man in the house with the telescope", "the man with the telescope saw the man in the house"]
