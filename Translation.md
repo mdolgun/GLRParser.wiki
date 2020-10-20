@@ -1,4 +1,3 @@
-Translation
 Consider the previous simple grammar, modified for translation (see GLRParser/grm/simple_trans.grm):
 ```
 S -> i VP : VP -m
