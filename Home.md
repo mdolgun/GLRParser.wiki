@@ -20,6 +20,7 @@ ToDo:
 * An interactive GUI, where we can
   * Select alternative translations
   * Modify Grammar/Dictionary
-* A comprehensive Grammar for English<->Turkish trannslations
+* A comprehensive Grammar for English<->Turkish translations
+* Detailed documentation
 
 
